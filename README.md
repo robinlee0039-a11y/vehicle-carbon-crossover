@@ -6,7 +6,7 @@
 
 **Python 3.11+，运行时零第三方依赖，示例完全离线。MIT 许可证。**
 
-0.2.0 新增英文帮助和报告、美制输入及英里展示。规范交换字段仍为公里、千克及公吨，便于跨项目复算。
+0.3.0 新增参数化全生命周期清单、换电池等离散事件及寿命终点回收处理；保留 0.2 的英文、美制输入和原有制造＋使用场景。规范交换字段仍为公里、千克及公吨。
 
 燃油车 **ICE**、纯电车 **BEV** 和混动车均可分析；混动覆盖不外接充电的 **HEV** 及同时使用汽油、电力的 **PHEV**。动力标签不代替能耗输入，实际排放按每种能源分别计算后相加。
 
@@ -60,6 +60,20 @@ python -m vehicle_carbon_crossover examples/fuel-vs-hybrid.json --out results/ph
 ```
 
 PHEV 的两项能耗共同描述一个加权运行场景，必须同时提供，不能将两套全里程能耗重复计入。可编辑制造排放、能源因子和运行工况进行敏感性分析。纯电相对混动也可直接比较，只需将相应车辆对象放入 `baseline` 和 `improved`。
+
+## 全生命周期分析
+
+在双方车辆中附加有来源的 `lifecycle` 清单，即可核算材料、制造、初始电池、分销、能源上游与运行、维护、更换、最终报废和回收抵扣。制造拆分与 `manufacturing_kg` 互相核验，只计一次；缺项不当零。换电池按实际里程产生跳变，不捏造跳变中的相等点；报废及回收只发生在声明寿命终点。
+
+```sh
+python -m vehicle_carbon_crossover examples/lifecycle/hand-calculation.json --out results/lifecycle-hand
+python -m vehicle_carbon_crossover examples/lifecycle/cn-ice-vs-bev.json --out results/lifecycle-cn
+python -m vehicle_carbon_crossover examples/lifecycle/us-ice-vs-phev.json --lang en --units us --out results/lifecycle-us
+```
+
+手算例期末基准 3430、改进 3170 kg CO₂e/辆，净减排 260 kg；5000 km 有更换跳变，持续持平为 8611.1111 km。中国／美国各三组生命周期对照覆盖 ICE、BEV、HEV、PHEV，均为明确标识的原创合成清单，**不代表 GREET 结果或 ISO 核验**。完整仅指声明边界与排除项内完整；短期观察结果不包含提前报废抵扣，也不能导出为完整生命周期投资。
+
+完整字段、事件边界、WTW／拆分因子防重叠、来源和可手算分解见 [生命周期说明](docs/lifecycle.md)／[English lifecycle guide](docs/lifecycle.en.md)。
 
 ## 英文和美国使用场景
 
@@ -121,6 +135,6 @@ python -m vehicle_carbon_crossover examples/lightweight.json --out results --fle
 
 ## 数据和测试范围
 
-本仓库提供 4 组公制及 3 组美国合成轿车对照，覆盖 ICE、BEV、HEV、PHEV，不收录真实车型数据。31 项测试包含原有数值与边界验收，以及美制精确换算和往返、手算美国案例、英里交点、英文帮助和报告、美制参数覆盖。CLI 的标准输出和错误输出统一使用 UTF-8，便于重定向到文件及与其他工具连接；保留 Windows 旧编码子进程回归。GitHub Actions 在 Linux / Windows 的 Python 3.11、3.12、3.13 上运行测试和示例。
+本仓库提供原有 4 组公制及 3 组美国对照，另有 6 组中美生命周期对照和 1 组生命周期手算例，均为合成数据，不收录真实车型全生命周期清单。50 项测试覆盖原有功能，以及制造防重计、能源上游拆分、防重叠、离散事件真交点／开区间、寿命终点抵扣、短期观察、不完整清单拒绝、边界／排除项／时期一致性、美制上游转换和完整车队交换。CLI 输出统一 UTF-8，保留 Windows 旧编码子进程回归。GitHub Actions 在 Linux / Windows 的 Python 3.11、3.12、3.13 上运行测试和演示。
 
 欢迎通过 Issue 或 Pull Request 提供可复现输入、期望结果和来源。代码许可证见 [LICENSE](LICENSE)。

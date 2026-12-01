@@ -95,6 +95,8 @@ def normalize_us_scenario(data: dict) -> dict:
                     if unit != "kg CO2e/USgal":
                         raise ScenarioError(f"{path}.{key}.{energy}.unit: expected kg CO2e/USgal")
                     factor["value"] = number(factor.get("value"), f"{path}.{key}.{energy}.value") / LITERS_PER_US_GALLON
+                    if "upstream_value" in factor and factor["upstream_value"] is not None:
+                        factor["upstream_value"] = number(factor["upstream_value"], f"{path}.{key}.{energy}.upstream_value") / LITERS_PER_US_GALLON
                     factor["unit"] = "kg CO2e/L"
     result["input_units"] = "metric"
     result["original_input"] = copy.deepcopy(data)

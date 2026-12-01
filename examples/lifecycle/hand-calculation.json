@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "scenario_id": "lifecycle-hand-calculation",
+  "currency": "USD",
+  "currency_year": 2024,
+  "vehicle_count": 10,
+  "evaluation_years": 5,
+  "baseline": {
+    "name": "Synthetic ICE",
+    "powertrain": "ICE",
+    "manufacturing_kg": 1600,
+    "energy_per_100km": {
+      "gasoline": 5
+    },
+    "energy_units": {
+      "gasoline": "L"
+    },
+    "lifecycle": {
+      "schema_version": 1,
+      "boundary_id": "vehicle-fuel-cradle-to-grave-v1",
+      "lifetime_km": 10000,
+      "lifetime_years": 5,
+      "energy_factor_scope": "well_to_wheel",
+      "production": {
+        "materials_kg": {
+          "value": 1000,
+          "source": "Independent hand-calculation fixture; synthetic",
+          "kind": "synthetic",
+          "year": 2024,
+          "region": "US"
+        },
+        "assembly_kg": {
+          "value": 500,
+          "source": "Independent hand-calculation fixture; synthetic",
+          "kind": "synthetic",
+          "year": 2024,
+          "region": "US"
+        },
+        "battery_kg": {
+          "value": 100,
+          "source": "Independent hand-calculation fixture; synthetic",
+          "kind": "synthetic",
+          "year": 2024,
+          "region": "US"
+        }
+      },
+      "distribution_kg": {
+        "value": 50,
+        "source": "Independent hand-calculation fixture; synthetic",
+        "kind": "synthetic",
+        "year": 2024,
+        "region": "US"
+      },
+      "maintenance_kg_per_km": {
+        "value": 0.01,
+        "source": "Independent hand-calculation fixture; synthetic",
+        "kind": "synthetic",
+        "year": 2024,
+        "region": "US"
+      },
+      "replacement_events": [
+        {
+          "id": "replacement-1",
+          "distance_km": 4000,
+          "category": "battery_replacement",
+          "emissions_kg": {
+            "value": 100,
+            "source": "Independent hand-calculation fixture; synthetic",
+            "kind": "synthetic",
+            "year": 2024,
+            "region": "US"
+          },
+          "cost": 3000
+        }
+      ],
+      "end_of_life": {
+        "processing_kg": {
+          "value": 100,
+          "source": "Independent hand-calculation fixture; synthetic",
+          "kind": "synthetic",
+          "year": 2024,
+          "region": "US"
+        },
+        "recycling_credit_kg": {
+          "value": 20,
+          "source": "Independent hand-calculation fixture; synthetic",
+          "kind": "synthetic",
+          "year": 2024,
+          "region": "US"
+        },
+        "allocation_method": "avoided_burden"
+      },
+      "excluded_processes": [
+        "road construction",
+        "charging-station construction"
+      ],
+      "maintenance_cost_includes_replacements": false
+    }
+  },
+  "improved": {
+    "name": "Synthetic BEV",
+    "powertrain": "BEV",
+    "manufacturing_kg": 1800,
+    "energy_per_100km": {
+      "electricity": 20
+    },
+    "energy_units": {
+      "electricity": "kWh"
+    },
+    "lifecycle": {
+      "schema_version": 1,
+      "boundary_id": "vehicle-fuel-cradle-to-grave-v1",
+      "lifetime_km": 10000,
+      "lifetime_years": 5,
+      "energy_factor_scope": "well_to_wheel",
+      "production": {
+        "materials_kg": {
+          "value": 900,
+          "source": "Independent hand-calculation fixture; synthetic",
+          "kind": "synthetic",
+          "year": 2024,
+          "region": "US"
+        },
+        "assembly_kg": {
+          "value": 500,
+          "source": "Independent hand-calculation fixture; synthetic",
+          "kind": "synthetic",
+          "year": 2024,
+          "region": "US"
+        },
+        "battery_kg": {
+          "value": 400,
+          "source": "Independent hand-calculation fixture; synthetic",
+          "kind": "synthetic",
+          "year": 2024,
+          "region": "US"
+        }
+      },
+      "distribution_kg": {
+        "value": 70,
+        "source": "Independent hand-calculation fixture; synthetic",
+        "kind": "synthetic",
+        "year": 2024,
+        "region": "US"
+      },
+      "maintenance_kg_per_km": {
+        "value": 0.008,
+        "source": "Independent hand-calculation fixture; synthetic",
+        "kind": "synthetic",
+        "year": 2024,
+        "region": "US"
+      },
+      "replacement_events": [
+        {
+          "id": "replacement-1",
+          "distance_km": 5000,
+          "category": "battery_replacement",
+          "emissions_kg": {
+            "value": 500,
+            "source": "Independent hand-calculation fixture; synthetic",
+            "kind": "synthetic",
+            "year": 2024,
+            "region": "US"
+          },
+          "cost": 3000
+        }
+      ],
+      "end_of_life": {
+        "processing_kg": {
+          "value": 120,
+          "source": "Independent hand-calculation fixture; synthetic",
+          "kind": "synthetic",
+          "year": 2024,
+          "region": "US"
+        },
+        "recycling_credit_kg": {
+          "value": 200,
+          "source": "Independent hand-calculation fixture; synthetic",
+          "kind": "synthetic",
+          "year": 2024,
+          "region": "US"
+        },
+        "allocation_method": "avoided_burden"
+      },
+      "excluded_processes": [
+        "road construction",
+        "charging-station construction"
+      ],
+      "maintenance_cost_includes_replacements": false
+    }
+  },
+  "stages": [
+    {
+      "distance_km": 10000,
+      "factors": {
+        "gasoline": {
+          "value": 3,
+          "unit": "kg CO2e/L",
+          "source": "Independent hand-calculation fixture; synthetic WTW",
+          "year": 2024,
+          "region": "US",
+          "boundary": "synthetic well-to-wheel",
+          "kind": "synthetic"
+        },
+        "electricity": {
+          "value": 0.4,
+          "unit": "kg CO2e/kWh",
+          "source": "Independent hand-calculation fixture; synthetic WTW",
+          "year": 2024,
+          "region": "US",
+          "boundary": "synthetic well-to-wheel",
+          "kind": "synthetic"
+        }
+      }
+    }
+  ],
+  "data_status": "synthetic_example"
+}

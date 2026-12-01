@@ -22,3 +22,5 @@ jobs:
         env:
           PYTHONUTF8: '1'
       - run: python -m vehicle_carbon_crossover examples/us/ice-vs-bev.json --lang en --units us --out results-us --fleet-csv results-us/fleet.csv --upfront-cost 10000 --net-cost -5000
+      - run: python -m vehicle_carbon_crossover examples/lifecycle/hand-calculation.json --lang en --out results-lifecycle
+      - run: python -m vehicle_carbon_crossover examples/lifecycle/us-ice-vs-phev.json --lang en --units us --out results-lifecycle-us --fleet-csv results-lifecycle-us/fleet.csv --upfront-cost 10000 --net-cost -5000

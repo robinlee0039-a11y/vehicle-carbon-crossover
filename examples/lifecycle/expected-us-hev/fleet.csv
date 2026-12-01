@@ -1,0 +1,2 @@
+﻿id,group,name,upfront_cost,net_cost,abatement_t,scenario_id,vehicle_count,evaluation_years,currency,currency_year,emissions_basis,lifecycle_boundary_id,lifecycle_allocation_method,lifecycle_energy_factor_scope,lifecycle_coverage,lifetime_km
+us-lifecycle-ice-vs-hev,us-lifecycle-sedan-update,Synthetic US HEV,10000,-5000,78.1,us-lifecycle-ice-vs-hev,10,15,USD,2024,cradle_to_grave,vehicle-fuel-cradle-to-grave-v1,cutoff,well_to_wheel,complete,200000

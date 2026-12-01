@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "scenario_id": "cn-lifecycle-ice-vs-hev",
+  "currency": "CNY",
+  "currency_year": 2025,
+  "vehicle_count": 10,
+  "evaluation_years": 15,
+  "data_status": "synthetic_example",
+  "baseline": {
+    "name": "Synthetic CN gasoline ICE",
+    "powertrain": "ICE",
+    "manufacturing_kg": 6000,
+    "energy_per_100km": {
+      "gasoline": 6.5
+    },
+    "energy_units": {
+      "gasoline": "L"
+    },
+    "lifecycle": {
+      "schema_version": 1,
+      "boundary_id": "vehicle-fuel-cradle-to-grave-v1",
+      "lifetime_km": 200000,
+      "lifetime_years": 15,
+      "energy_factor_scope": "well_to_wheel",
+      "production": {
+        "materials_kg": {
+          "value": 4500,
+          "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN"
+        },
+        "assembly_kg": {
+          "value": 1400,
+          "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN"
+        },
+        "battery_kg": {
+          "value": 100,
+          "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN"
+        }
+      },
+      "distribution_kg": {
+        "value": 150,
+        "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+        "kind": "synthetic",
+        "year": 2025,
+        "region": "CN"
+      },
+      "maintenance_kg_per_km": {
+        "value": 0.015,
+        "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+        "kind": "synthetic",
+        "year": 2025,
+        "region": "CN"
+      },
+      "replacement_events": [
+        {
+          "id": "starter_battery_replacement-1",
+          "distance_km": 100000,
+          "category": "starter_battery_replacement",
+          "emissions_kg": {
+            "value": 50,
+            "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN"
+          },
+          "cost": 300
+        }
+      ],
+      "end_of_life": {
+        "processing_kg": {
+          "value": 250,
+          "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN"
+        },
+        "recycling_credit_kg": {
+          "value": 0,
+          "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN"
+        },
+        "allocation_method": "cutoff"
+      },
+      "excluded_processes": [
+        "road construction",
+        "charging-station construction"
+      ],
+      "maintenance_cost_includes_replacements": false
+    }
+  },
+  "improved": {
+    "name": "Synthetic CN HEV",
+    "powertrain": "HEV",
+    "manufacturing_kg": 7000,
+    "energy_per_100km": {
+      "gasoline": 5
+    },
+    "energy_units": {
+      "gasoline": "L"
+    },
+    "lifecycle": {
+      "schema_version": 1,
+      "boundary_id": "vehicle-fuel-cradle-to-grave-v1",
+      "lifetime_km": 200000,
+      "lifetime_years": 15,
+      "energy_factor_scope": "well_to_wheel",
+      "production": {
+        "materials_kg": {
+          "value": 4500,
+          "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN"
+        },
+        "assembly_kg": {
+          "value": 1500,
+          "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN"
+        },
+        "battery_kg": {
+          "value": 1000,
+          "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN"
+        }
+      },
+      "distribution_kg": {
+        "value": 160,
+        "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+        "kind": "synthetic",
+        "year": 2025,
+        "region": "CN"
+      },
+      "maintenance_kg_per_km": {
+        "value": 0.012,
+        "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+        "kind": "synthetic",
+        "year": 2025,
+        "region": "CN"
+      },
+      "replacement_events": [
+        {
+          "id": "traction_battery_replacement-1",
+          "distance_km": 140000,
+          "category": "traction_battery_replacement",
+          "emissions_kg": {
+            "value": 800,
+            "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN"
+          },
+          "cost": 10000
+        }
+      ],
+      "end_of_life": {
+        "processing_kg": {
+          "value": 280,
+          "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN"
+        },
+        "recycling_credit_kg": {
+          "value": 0,
+          "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN"
+        },
+        "allocation_method": "cutoff"
+      },
+      "excluded_processes": [
+        "road construction",
+        "charging-station construction"
+      ],
+      "maintenance_cost_includes_replacements": false
+    }
+  },
+  "stages": [
+    {
+      "distance_km": 100000,
+      "factors": {
+        "gasoline": {
+          "value": 3,
+          "unit": "kg CO2e/L",
+          "source": "Original synthetic common well-to-wheel factor; not an official CO2e default",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN",
+          "boundary": "well-to-wheel (synthetic)"
+        },
+        "electricity": {
+          "value": 0.55,
+          "unit": "kg CO2e/kWh",
+          "source": "Original synthetic common well-to-wheel factor; not an official CO2e default",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN",
+          "boundary": "well-to-wheel (synthetic)"
+        }
+      }
+    },
+    {
+      "distance_km": 100000,
+      "factors": {
+        "gasoline": {
+          "value": 3,
+          "unit": "kg CO2e/L",
+          "source": "Original synthetic common well-to-wheel factor; not an official CO2e default",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN",
+          "boundary": "well-to-wheel (synthetic)"
+        },
+        "electricity": {
+          "value": 0.4,
+          "unit": "kg CO2e/kWh",
+          "source": "Original synthetic common well-to-wheel factor; not an official CO2e default",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN",
+          "boundary": "well-to-wheel (synthetic)"
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "all_lifecycle_inventory": "original synthetic scenario assumptions; not official vehicle LCA or GREET outputs",
+    "replacement_scope": "event emissions include production and disposal of the replaced component; final disposal excludes previously replaced components",
+    "geography": "US and CN variants deliberately share physical assumptions to demonstrate units; not market-average inventories"
+  }
+}

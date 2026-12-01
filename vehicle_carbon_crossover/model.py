@@ -150,6 +150,9 @@ def analyze(data: dict, *, horizon_km: float | None = None, lang: str = "zh", un
     if units not in ("metric", "us"):
         raise ScenarioError("units: expected metric or us")
     data = validate(data)
+    if any("lifecycle" in data[side] for side in ("baseline", "improved")):
+        from .lifecycle import analyze_lifecycle
+        return analyze_lifecycle(data, horizon_km=horizon_km, lang=lang, units=units)
     full_horizon = sum(s["distance_km"] for s in data["stages"])
     horizon = full_horizon if horizon_km is None else number(horizon_km, "horizon_km")
     if not 0 < horizon <= full_horizon:

@@ -4,7 +4,7 @@
 
 Find when a vehicle improvement repays its additional manufacturing emissions. Compare gasoline **ICE**, battery electric **BEV**, non-plug-in hybrid **HEV**, and plug-in hybrid **PHEV** vehicles over the same mileage, including changing energy factors and mixed-energy operation.
 
-Python 3.11+, no runtime dependencies, fully offline examples, MIT licensed. Version 0.2.0 adds English reports and native US inputs while keeping canonical exchange fields in SI units.
+Python 3.11+, no runtime dependencies, fully offline examples, MIT licensed. Version 0.3.0 adds parameterized cradle-to-grave inventories and discrete replacement/end-of-life events, retaining English/Chinese reports, native US inputs and canonical SI exchange fields.
 
 ![Synthetic US gasoline versus BEV comparison](examples/us/expected-bev/crossover.svg)
 
@@ -30,6 +30,19 @@ vehicle-carbon-crossover --lang en --help
 ```
 
 Installing build tools may need network access. CLI stdout and stderr use UTF-8, including redirected output in Windows shells. The default report/help language remains Chinese; choose `--lang en` for English. `--units us` changes chart labels and the human `display` object to miles, independently of the input unit system.
+
+## Full lifecycle inventories
+
+Attach sourced `lifecycle` inventories to both vehicles to account for materials, assembly, initial batteries, distribution, energy upstream and operation, maintenance, replacements, and end-of-life processing/credits. Production parts reconcile with `manufacturing_kg` and are counted once. Missing entries are rejected rather than treated as zero. Explicit battery events make step changes; the model never invents an equality within a jump. Disposal and credits occur only at declared lifetime.
+
+```sh
+python -m vehicle_carbon_crossover examples/lifecycle/hand-calculation.json --lang en --out results/lifecycle-hand
+python -m vehicle_carbon_crossover examples/lifecycle/us-ice-vs-phev.json --lang en --units us --out results/lifecycle-us
+```
+
+The hand example produces 3430 versus 3170 kg CO2e/vehicle, a 260 kg reduction; a replacement jump at 5000 km interrupts the earlier benefit, and sustained break-even is 8611.1111 km. Six China/US comparisons cover ICE, BEV, HEV and PHEV. All lifecycle quantities are original synthetic assumptions, **not GREET outputs or ISO-verified inventories**. Completeness is under explicit declared exclusions. A shorter observation excludes premature disposal/credits and cannot be exported as complete lifecycle savings.
+
+See the [complete lifecycle guide](docs/lifecycle.en.md) for schema, source audit, well-to-wheel versus split upstream accounting, right-continuous event timing, and scope-preserving fleet export.
 
 ## US inputs and assumptions
 
@@ -101,6 +114,6 @@ The CSV imports into [abatement-budget](https://github.com/robinlee0039-a11y/aba
 
 ## Verification and coverage
 
-31 tests cover the original acceptance cases, multiple crossings and intervals, factor and unit errors, stage-only energy, mixed-energy PHEVs, fleet conversion, Windows redirected UTF-8, exact US conversions and round trips, independently calculated US answers, English help/reports, and native-US CLI overrides. CI runs on Linux and Windows with Python 3.11, 3.12, and 3.13.
+50 tests cover the original features plus sourced full lifecycle arithmetic, production reconciliation, split/bundled energy equivalence and overlap rejection, discrete battery jumps and open interval endpoints, end-of-life credits, shorter observations, missing inventories, common boundary/exclusions/period, US upstream normalization, and complete fleet export. CI runs on Linux and Windows with Python 3.11, 3.12, and 3.13.
 
-There are four synthetic metric comparisons and three synthetic US comparisons. This repository does not contain a real-vehicle dataset. Code and bundled synthetic examples are MIT licensed. Issues and pull requests should include a reproducible input, expected result, and factor boundary/source.
+There are four legacy synthetic metric comparisons, three legacy US comparisons, six China/US lifecycle comparisons and one lifecycle arithmetic fixture. This repository does not contain a real-vehicle lifecycle dataset. Code and bundled synthetic examples are MIT licensed. Issues and pull requests should include a reproducible input, expected result, and factor boundary/source.

@@ -4,6 +4,8 @@
 
 JSON uses UTF-8 (a BOM is accepted). Exported CSV uses UTF-8 with BOM. Numbers must be finite; booleans, negative consumption, NaN, and Infinity are rejected. Additional metadata is retained in `summary.json.input`.
 
+Version 0.3 optionally accepts a complete `lifecycle` inventory on both vehicles; see the [lifecycle field and timing guide](lifecycle.en.md). Legacy inputs without inventories keep their original manufacturing-plus-use behavior.
+
 ## Common root fields
 
 | Field | Type / unit | Meaning |
@@ -88,7 +90,7 @@ The normalizer stores the original US scenario as `input.original_input`, change
 Required columns: `id,group,name,upfront_cost,net_cost,abatement_t`. Tracking columns: `scenario_id,vehicle_count,evaluation_years,currency`; `currency_year` is added when provided.
 
 - `abatement_t = net_abatement_kg / 1000 × vehicle_count`: always metric t CO2e, even in a US display. No short-ton conversion is applied. One US short ton is 0.90718474 metric tonnes.
-- For optimizer interoperability, fleet CSV `abatement_t`, `upfront_cost`, and `net_cost` are rounded to at most **8 decimal places**, using `Decimal(str(value))` and round-half-even. The emission export resolution is 1e-8 metric t CO2e (maximum rounding difference 5e-9 t); cost resolution is 1e-8 of the declared currency. The calculation API and summary JSON retain higher precision. Whole-number values remain whole numbers in CSV.
+- For optimizer interoperability, fleet CSV `abatement_t`, `upfront_cost`, `net_cost`, `evaluation_years`, and optional `lifetime_km` are rounded to at most **8 decimal places**, using `Decimal(str(value))` and round-half-even. The emission export resolution is 1e-8 metric t CO2e (maximum rounding difference 5e-9 t); cost resolution is 1e-8 of the declared currency. The calculation API and summary JSON retain higher precision. Whole-number values remain whole numbers in CSV.
 - Both costs are whole-measure amounts in the declared currency. `net_cost` already includes upfront cost and can be negative. No automatic exchange rate, inflation adjustment, or discounting is applied.
 - Costs and quantities must represent the same evaluation period. Measures in the same `group` are mutually exclusive; cross-group effects must be additive before import into the optimizer.
 - Keep the summary JSON alongside the CSV for complete factor and manufacturing provenance.

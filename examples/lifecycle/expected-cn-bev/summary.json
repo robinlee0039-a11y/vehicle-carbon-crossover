@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "scenario_id": "cn-lifecycle-ice-vs-bev",
+  "units": {
+    "distance": "km",
+    "emissions": "kg CO2e/vehicle",
+    "net_abatement": "kg CO2e/vehicle"
+  },
+  "horizon_km": 200000,
+  "equality_points_km": [
+    25957.44680851064
+  ],
+  "equality_intervals_km": [],
+  "jump_crossovers": [],
+  "sustained_breakeven_km": 25957.44680851064,
+  "sustained_breakeven_scope": "Right-continuous cumulative values through the supplied horizon; equality included",
+  "status": "期内已持平",
+  "language": "zh",
+  "display": {
+    "distance_unit": "km",
+    "horizon_distance": 200000.0,
+    "equality_points": [
+      25957.44680851064
+    ],
+    "equality_intervals": [],
+    "sustained_breakeven_distance": 25957.44680851064
+  },
+  "baseline_total_kg": 48450.0,
+  "improved_total_kg": 28800.0,
+  "net_abatement_kg": 19650.0,
+  "vehicle_count": 10,
+  "evaluation_years": 15,
+  "currency": "CNY",
+  "segments": [
+    {
+      "stage_index": 0,
+      "stage_name": "Stage 1",
+      "start_km": 0.0,
+      "end_km": 100000.0,
+      "distance_km": 100000.0,
+      "baseline_kg_per_km": 0.21000000000000002,
+      "improved_kg_per_km": 0.0925,
+      "baseline_use_kg": 19500.0,
+      "improved_use_kg": 8250.0,
+      "baseline_maintenance_kg": 1500.0,
+      "improved_maintenance_kg": 1000.0,
+      "baseline_start_kg": 6150.0,
+      "improved_start_kg": 9200.0,
+      "baseline_total_before_events_kg": 27150.0,
+      "improved_total_before_events_kg": 18450.0,
+      "baseline_total_kg": 27200.0,
+      "improved_total_kg": 18450.0,
+      "net_abatement_kg": 8750.0,
+      "event_count_at_end": 1
+    },
+    {
+      "stage_index": 1,
+      "stage_name": "Stage 2",
+      "start_km": 100000.0,
+      "end_km": 120000.0,
+      "distance_km": 20000.0,
+      "baseline_kg_per_km": 0.21000000000000002,
+      "improved_kg_per_km": 0.06999999999999999,
+      "baseline_use_kg": 3900.0,
+      "improved_use_kg": 1200.0,
+      "baseline_maintenance_kg": 300.0,
+      "improved_maintenance_kg": 200.0,
+      "baseline_start_kg": 27200.0,
+      "improved_start_kg": 18450.0,
+      "baseline_total_before_events_kg": 31400.0,
+      "improved_total_before_events_kg": 19850.0,
+      "baseline_total_kg": 31400.0,
+      "improved_total_kg": 22850.0,
+      "net_abatement_kg": 8550.0,
+      "event_count_at_end": 1
+    },
+    {
+      "stage_index": 1,
+      "stage_name": "Stage 2",
+      "start_km": 120000.0,
+      "end_km": 200000,
+      "distance_km": 80000.0,
+      "baseline_kg_per_km": 0.21000000000000002,
+      "improved_kg_per_km": 0.06999999999999999,
+      "baseline_use_kg": 15600.0,
+      "improved_use_kg": 4800.0,
+      "baseline_maintenance_kg": 1200.0,
+      "improved_maintenance_kg": 800.0,
+      "baseline_start_kg": 31400.0,
+      "improved_start_kg": 22850.0,
+      "baseline_total_before_events_kg": 48200.0,
+      "improved_total_before_events_kg": 28450.0,
+      "baseline_total_kg": 48450.0,
+      "improved_total_kg": 28800.0,
+      "net_abatement_kg": 19650.0,
+      "event_count_at_end": 2
+    }
+  ],
+  "points": [
+    {
+      "distance_km": 0.0,
+      "baseline_kg": 6150.0,
+      "improved_kg": 9200.0,
+      "net_abatement_kg": -3050.0,
+      "event_position": "after_events"
+    },
+    {
+      "distance_km": 100000.0,
+      "baseline_kg": 27150.0,
+      "improved_kg": 18450.0,
+      "net_abatement_kg": 8700.0,
+      "event_position": "before_events"
+    },
+    {
+      "distance_km": 100000.0,
+      "baseline_kg": 27200.0,
+      "improved_kg": 18450.0,
+      "net_abatement_kg": 8750.0,
+      "event_position": "after_events"
+    },
+    {
+      "distance_km": 120000.0,
+      "baseline_kg": 31400.0,
+      "improved_kg": 19850.0,
+      "net_abatement_kg": 11550.0,
+      "event_position": "before_events"
+    },
+    {
+      "distance_km": 120000.0,
+      "baseline_kg": 31400.0,
+      "improved_kg": 22850.0,
+      "net_abatement_kg": 8550.0,
+      "event_position": "after_events"
+    },
+    {
+      "distance_km": 200000,
+      "baseline_kg": 48200.0,
+      "improved_kg": 28450.0,
+      "net_abatement_kg": 19750.0,
+      "event_position": "before_events"
+    },
+    {
+      "distance_km": 200000,
+      "baseline_kg": 48450.0,
+      "improved_kg": 28800.0,
+      "net_abatement_kg": 19650.0,
+      "event_position": "after_events"
+    }
+  ],
+  "timeline": [
+    {
+      "distance_km": 0.0,
+      "baseline_kg": 6150.0,
+      "improved_kg": 9200.0,
+      "net_abatement_kg": -3050.0,
+      "event_position": "after_events",
+      "events": [],
+      "note": "Manufacturing once plus distribution at distance zero"
+    },
+    {
+      "distance_km": 100000.0,
+      "baseline_kg": 27150.0,
+      "improved_kg": 18450.0,
+      "net_abatement_kg": 8700.0,
+      "event_position": "before_events",
+      "events": []
+    },
+    {
+      "distance_km": 100000.0,
+      "baseline_kg": 27200.0,
+      "improved_kg": 18450.0,
+      "net_abatement_kg": 8750.0,
+      "event_position": "after_events",
+      "events": [
+        {
+          "id": "starter_battery_replacement-1",
+          "distance_km": 100000,
+          "category": "starter_battery_replacement",
+          "emissions_kg": {
+            "value": 50,
+            "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN"
+          },
+          "cost": 300,
+          "vehicle": "baseline",
+          "type": "replacement"
+        }
+      ]
+    },
+    {
+      "distance_km": 120000.0,
+      "baseline_kg": 31400.0,
+      "improved_kg": 19850.0,
+      "net_abatement_kg": 11550.0,
+      "event_position": "before_events",
+      "events": []
+    },
+    {
+      "distance_km": 120000.0,
+      "baseline_kg": 31400.0,
+      "improved_kg": 22850.0,
+      "net_abatement_kg": 8550.0,
+      "event_position": "after_events",
+      "events": [
+        {
+          "id": "traction_battery_replacement-1",
+          "distance_km": 120000,
+          "category": "traction_battery_replacement",
+          "emissions_kg": {
+            "value": 3000,
+            "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN"
+          },
+          "cost": 30000,
+          "vehicle": "improved",
+          "type": "replacement"
+        }
+      ]
+    },
+    {
+      "distance_km": 200000,
+      "baseline_kg": 48200.0,
+      "improved_kg": 28450.0,
+      "net_abatement_kg": 19750.0,
+      "event_position": "before_events",
+      "events": []
+    },
+    {
+      "distance_km": 200000,
+      "baseline_kg": 48450.0,
+      "improved_kg": 28800.0,
+      "net_abatement_kg": 19650.0,
+      "event_position": "after_events",
+      "events": [
+        {
+          "vehicle": "baseline",
+          "type": "end_of_life",
+          "id": "end-of-life",
+          "processing_kg": 250,
+          "recycling_credit_kg": 0
+        },
+        {
+          "vehicle": "improved",
+          "type": "end_of_life",
+          "id": "end-of-life",
+          "processing_kg": 350,
+          "recycling_credit_kg": 0
+        }
+      ]
+    }
+  ],
+  "lifecycle_breakdown_kg": {
+    "baseline": {
+      "materials": 4500,
+      "assembly": 1400,
+      "initial_battery": 100,
+      "distribution": 150,
+      "energy_total": 39000.0,
+      "energy_operation": null,
+      "energy_upstream": null,
+      "maintenance": 3000.0,
+      "replacements": 50.0,
+      "end_of_life_processing": 250.0,
+      "recycling_credit": 0.0,
+      "total": 48450.0
+    },
+    "improved": {
+      "materials": 4000,
+      "assembly": 1500,
+      "initial_battery": 3500,
+      "distribution": 200,
+      "energy_total": 14250.0,
+      "energy_operation": null,
+      "energy_upstream": null,
+      "maintenance": 2000.0,
+      "replacements": 3000.0,
+      "end_of_life_processing": 350.0,
+      "recycling_credit": 0.0,
+      "total": 28800.0
+    }
+  },
+  "lifecycle_sources": {
+    "baseline": [
+      {
+        "stage_index": 0,
+        "energy": "gasoline",
+        "energy_factor_scope": "well_to_wheel",
+        "kind": "synthetic",
+        "factor": {
+          "value": 3,
+          "unit": "kg CO2e/L",
+          "source": "Original synthetic common well-to-wheel factor; not an official CO2e default",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN",
+          "boundary": "well-to-wheel (synthetic)"
+        }
+      },
+      {
+        "stage_index": 1,
+        "energy": "gasoline",
+        "energy_factor_scope": "well_to_wheel",
+        "kind": "synthetic",
+        "factor": {
+          "value": 3,
+          "unit": "kg CO2e/L",
+          "source": "Original synthetic common well-to-wheel factor; not an official CO2e default",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN",
+          "boundary": "well-to-wheel (synthetic)"
+        }
+      }
+    ],
+    "improved": [
+      {
+        "stage_index": 0,
+        "energy": "electricity",
+        "energy_factor_scope": "well_to_wheel",
+        "kind": "synthetic",
+        "factor": {
+          "value": 0.55,
+          "unit": "kg CO2e/kWh",
+          "source": "Original synthetic common well-to-wheel factor; not an official CO2e default",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN",
+          "boundary": "well-to-wheel (synthetic)"
+        }
+      },
+      {
+        "stage_index": 1,
+        "energy": "electricity",
+        "energy_factor_scope": "well_to_wheel",
+        "kind": "synthetic",
+        "factor": {
+          "value": 0.4,
+          "unit": "kg CO2e/kWh",
+          "source": "Original synthetic common well-to-wheel factor; not an official CO2e default",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN",
+          "boundary": "well-to-wheel (synthetic)"
+        }
+      }
+    ]
+  },
+  "lifecycle_metadata": {
+    "boundary_id": "vehicle-fuel-cradle-to-grave-v1",
+    "allocation_method": "cutoff",
+    "energy_factor_scope": "well_to_wheel",
+    "inventory_coverage": "complete",
+    "coverage": "complete",
+    "horizon_status": "full_lifetime",
+    "lifetime_km": 200000,
+    "lifetime_years": 15,
+    "end_of_life_applied": true,
+    "excluded_processes": {
+      "baseline": [
+        "road construction",
+        "charging-station construction"
+      ],
+      "improved": [
+        "road construction",
+        "charging-station construction"
+      ]
+    },
+    "method_note": "Parameterized inventory under declared exclusions; not GREET output or ISO-verified LCA"
+  },
+  "input": {
+    "schema_version": 1,
+    "scenario_id": "cn-lifecycle-ice-vs-bev",
+    "currency": "CNY",
+    "currency_year": 2025,
+    "vehicle_count": 10,
+    "evaluation_years": 15,
+    "data_status": "synthetic_example",
+    "baseline": {
+      "name": "Synthetic CN gasoline ICE",
+      "powertrain": "ICE",
+      "manufacturing_kg": 6000,
+      "energy_per_100km": {
+        "gasoline": 6.5
+      },
+      "energy_units": {
+        "gasoline": "L"
+      },
+      "lifecycle": {
+        "schema_version": 1,
+        "boundary_id": "vehicle-fuel-cradle-to-grave-v1",
+        "lifetime_km": 200000,
+        "lifetime_years": 15,
+        "energy_factor_scope": "well_to_wheel",
+        "production": {
+          "materials_kg": {
+            "value": 4500,
+            "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN"
+          },
+          "assembly_kg": {
+            "value": 1400,
+            "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN"
+          },
+          "battery_kg": {
+            "value": 100,
+            "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN"
+          }
+        },
+        "distribution_kg": {
+          "value": 150,
+          "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN"
+        },
+        "maintenance_kg_per_km": {
+          "value": 0.015,
+          "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN"
+        },
+        "replacement_events": [
+          {
+            "id": "starter_battery_replacement-1",
+            "distance_km": 100000,
+            "category": "starter_battery_replacement",
+            "emissions_kg": {
+              "value": 50,
+              "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+              "kind": "synthetic",
+              "year": 2025,
+              "region": "CN"
+            },
+            "cost": 300
+          }
+        ],
+        "end_of_life": {
+          "processing_kg": {
+            "value": 250,
+            "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN"
+          },
+          "recycling_credit_kg": {
+            "value": 0,
+            "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN"
+          },
+          "allocation_method": "cutoff"
+        },
+        "excluded_processes": [
+          "road construction",
+          "charging-station construction"
+        ],
+        "maintenance_cost_includes_replacements": false
+      }
+    },
+    "improved": {
+      "name": "Synthetic CN BEV",
+      "powertrain": "BEV",
+      "manufacturing_kg": 9000,
+      "energy_per_100km": {
+        "electricity": 15
+      },
+      "energy_units": {
+        "electricity": "kWh"
+      },
+      "lifecycle": {
+        "schema_version": 1,
+        "boundary_id": "vehicle-fuel-cradle-to-grave-v1",
+        "lifetime_km": 200000,
+        "lifetime_years": 15,
+        "energy_factor_scope": "well_to_wheel",
+        "production": {
+          "materials_kg": {
+            "value": 4000,
+            "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN"
+          },
+          "assembly_kg": {
+            "value": 1500,
+            "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN"
+          },
+          "battery_kg": {
+            "value": 3500,
+            "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN"
+          }
+        },
+        "distribution_kg": {
+          "value": 200,
+          "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN"
+        },
+        "maintenance_kg_per_km": {
+          "value": 0.01,
+          "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+          "kind": "synthetic",
+          "year": 2025,
+          "region": "CN"
+        },
+        "replacement_events": [
+          {
+            "id": "traction_battery_replacement-1",
+            "distance_km": 120000,
+            "category": "traction_battery_replacement",
+            "emissions_kg": {
+              "value": 3000,
+              "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+              "kind": "synthetic",
+              "year": 2025,
+              "region": "CN"
+            },
+            "cost": 30000
+          }
+        ],
+        "end_of_life": {
+          "processing_kg": {
+            "value": 350,
+            "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN"
+          },
+          "recycling_credit_kg": {
+            "value": 0,
+            "source": "Original synthetic lifecycle scenario assumption, not an official inventory or GREET result",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN"
+          },
+          "allocation_method": "cutoff"
+        },
+        "excluded_processes": [
+          "road construction",
+          "charging-station construction"
+        ],
+        "maintenance_cost_includes_replacements": false
+      }
+    },
+    "stages": [
+      {
+        "distance_km": 100000,
+        "factors": {
+          "gasoline": {
+            "value": 3,
+            "unit": "kg CO2e/L",
+            "source": "Original synthetic common well-to-wheel factor; not an official CO2e default",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN",
+            "boundary": "well-to-wheel (synthetic)"
+          },
+          "electricity": {
+            "value": 0.55,
+            "unit": "kg CO2e/kWh",
+            "source": "Original synthetic common well-to-wheel factor; not an official CO2e default",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN",
+            "boundary": "well-to-wheel (synthetic)"
+          }
+        }
+      },
+      {
+        "distance_km": 100000,
+        "factors": {
+          "gasoline": {
+            "value": 3,
+            "unit": "kg CO2e/L",
+            "source": "Original synthetic common well-to-wheel factor; not an official CO2e default",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN",
+            "boundary": "well-to-wheel (synthetic)"
+          },
+          "electricity": {
+            "value": 0.4,
+            "unit": "kg CO2e/kWh",
+            "source": "Original synthetic common well-to-wheel factor; not an official CO2e default",
+            "kind": "synthetic",
+            "year": 2025,
+            "region": "CN",
+            "boundary": "well-to-wheel (synthetic)"
+          }
+        }
+      }
+    ],
+    "provenance": {
+      "all_lifecycle_inventory": "original synthetic scenario assumptions; not official vehicle LCA or GREET outputs",
+      "replacement_scope": "event emissions include production and disposal of the replaced component; final disposal excludes previously replaced components",
+      "geography": "US and CN variants deliberately share physical assumptions to demonstrate units; not market-average inventories"
+    }
+  }
+}

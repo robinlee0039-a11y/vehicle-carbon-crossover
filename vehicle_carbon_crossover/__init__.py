@@ -4,4 +4,4 @@ from .model import ScenarioError, analyze, validate
 from .us_units import normalize_us_scenario
 
 __all__ = ["ScenarioError", "analyze", "validate", "normalize_us_scenario"]
-__version__ = "0.2.0"
+__version__ = "0.3.0"

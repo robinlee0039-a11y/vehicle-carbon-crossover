@@ -1,0 +1,4 @@
+﻿stage_index,stage_name,start_km,end_km,distance_km,baseline_kg_per_km,improved_kg_per_km,baseline_use_kg,improved_use_kg,baseline_maintenance_kg,improved_maintenance_kg,baseline_start_kg,improved_start_kg,baseline_total_before_events_kg,improved_total_before_events_kg,baseline_total_kg,improved_total_kg,net_abatement_kg,event_count_at_end
+0,Stage 1,0.0,4000.0,4000.0,0.16,0.088,600.0,320.0,40.0,32.0,1650.0,1870.0,2290.0,2222.0,2390.0,2222.0,168.0,1
+0,Stage 1,4000.0,5000.0,1000.0,0.16,0.088,150.0,80.0,10.0,8.0,2390.0,2222.0,2550.0,2310.0,2550.0,2810.0,-260.0,1
+0,Stage 1,5000.0,10000,5000.0,0.16,0.088,750.0,400.0,50.0,40.0,2550.0,2810.0,3350.0,3250.0,3430.0,3170.0,260.0,2

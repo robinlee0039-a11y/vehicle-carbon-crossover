@@ -99,6 +99,7 @@ def main(argv: list[str] | None = None) -> int:
             if original_us and original_energy_units.get(fuel) == "USgal":
                 factor["value"] /= LITERS_PER_US_GALLON
             factor["source"] = f"User override; original source: {factor.get('source', '')}"
+            factor["kind"] = "user"
         if args.vehicle_count is not None:
             data["vehicle_count"] = args.vehicle_count
         if args.evaluation_years is not None:
@@ -115,6 +116,9 @@ def main(argv: list[str] | None = None) -> int:
         if measure:
             write_fleet_csv(measure, args.fleet_csv)
         overview = {k: result[k] for k in ("scenario_id", "status", "language", "display", "horizon_km", "equality_points_km", "equality_intervals_km", "sustained_breakeven_km", "baseline_total_kg", "improved_total_kg", "net_abatement_kg", "units")}
+        for key in ("lifecycle_metadata", "lifecycle_breakdown_kg", "jump_crossovers"):
+            if key in result:
+                overview[key] = result[key]
         print(json.dumps(overview, ensure_ascii=False, indent=2, allow_nan=False))
         return 0
     except (ScenarioError, OSError, json.JSONDecodeError, KeyError, TypeError) as exc:

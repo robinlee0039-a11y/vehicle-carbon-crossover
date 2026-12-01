@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="701" viewBox="0 0 1000 701" role="img" aria-labelledby="title desc">
+<title id="title">Vehicle carbon crossover</title>
+<desc id="desc">cn-lifecycle-ice-vs-hev. Net abatement 7810.00 kg CO2e per vehicle. Equality points and intervals shown within observation horizon.</desc>
+<rect width="100%" height="100%" fill="#f7f6f0"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#152f31">
+<text x="45" y="43" font-size="25" font-weight="700">车辆改进从何时开始净减碳？</text>
+<text x="45" y="70" font-size="14">场景: cn-lifecycle-ice-vs-hev</text>
+<text x="45" y="94" font-size="13">基准车: Synthetic CN gasoline ICE</text>
+<text x="480" y="94" font-size="13">改进车: Synthetic CN HEV</text>
+<line x1="95" y1="505.00" x2="945" y2="505.00" stroke="#d9dfd9"/>
+<text x="83" y="510.00" text-anchor="end" font-size="12">0</text>
+<text x="95.00" y="530" text-anchor="middle" font-size="12">0</text>
+<line x1="95" y1="429.00" x2="945" y2="429.00" stroke="#d9dfd9"/>
+<text x="83" y="434.00" text-anchor="end" font-size="12">10,853</text>
+<text x="265.00" y="530" text-anchor="middle" font-size="12">40,000</text>
+<line x1="95" y1="353.00" x2="945" y2="353.00" stroke="#d9dfd9"/>
+<text x="83" y="358.00" text-anchor="end" font-size="12">21,706</text>
+<text x="435.00" y="530" text-anchor="middle" font-size="12">80,000</text>
+<line x1="95" y1="277.00" x2="945" y2="277.00" stroke="#d9dfd9"/>
+<text x="83" y="282.00" text-anchor="end" font-size="12">32,558</text>
+<text x="605.00" y="530" text-anchor="middle" font-size="12">120,000</text>
+<line x1="95" y1="201.00" x2="945" y2="201.00" stroke="#d9dfd9"/>
+<text x="83" y="206.00" text-anchor="end" font-size="12">43,411</text>
+<text x="775.00" y="530" text-anchor="middle" font-size="12">160,000</text>
+<line x1="95" y1="125.00" x2="945" y2="125.00" stroke="#d9dfd9"/>
+<text x="83" y="130.00" text-anchor="end" font-size="12">54,264</text>
+<text x="945.00" y="530" text-anchor="middle" font-size="12">200,000</text>
+<polyline points="95.00,461.93 520.00,314.87 520.00,314.52 690.00,255.70 690.00,255.70 945.00,167.46 945.00,165.71" stroke="#6b7783" stroke-width="3" fill="none"/>
+<polyline points="95.00,454.86 520.00,341.41 520.00,341.41 690.00,296.04 690.00,290.43 945.00,222.37 945.00,220.41" stroke="#087e79" stroke-width="3" fill="none"/>
+<line x1="184.43" y1="125" x2="184.43" y2="505" stroke="#bc7332" stroke-dasharray="5 5"/>
+<circle cx="184.43" cy="430.99" r="5" fill="#bc7332"/>
+<text x="192.43" y="143" fill="#8a4a18" font-size="12">21,042 km</text>
+<line x1="95" y1="505" x2="945" y2="505" stroke="#152f31"/>
+<text x="95" y="113" font-size="12">累计排放 kg CO2e / 辆</text>
+<text x="945" y="551" text-anchor="end" font-size="12">里程 (km)</text>
+<text x="45" y="572" font-size="15" font-weight="600">在 200,000 km: 7,810.00 kg CO2e 净减排 / 辆</text>
+<line x1="630" y1="565" x2="660" y2="565" stroke="#6b7783" stroke-width="3"/><text x="669" y="570" font-size="12">基准车</text>
+<line x1="780" y1="565" x2="810" y2="565" stroke="#087e79" stroke-width="3"/><text x="819" y="570" font-size="12">改进车</text>
+<text x="45" y="615" font-size="11">生命周期: complete；边界: vehicle-fuel-cradle-to-grave-v1；分配: cutoff；能源: well_to_wheel</text>
+<text x="45" y="634" font-size="11">基准车排除项: road construction, charging-station construction</text>
+<text x="45" y="653" font-size="11">改进车排除项: road construction, charging-station construction</text>
+<text x="45" y="672" font-size="11">垂直线为事件跳变，真实持平标记不在跳变之间插值。模型仅按声明范围计算，未经过 ISO 核验。</text>
+</g></svg>
