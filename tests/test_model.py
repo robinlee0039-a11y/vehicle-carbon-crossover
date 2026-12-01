@@ -1,6 +1,7 @@
 import copy
 import csv
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -208,6 +209,23 @@ class ModelTests(unittest.TestCase):
             run = subprocess.run([sys.executable, "-m", "vehicle_carbon_crossover", str(ROOT / "examples" / "lightweight.json"), "--factor", "9:gasoline=3"], text=True, capture_output=True)
             self.assertEqual(run.returncode, 2)
             self.assertIn("--factor", run.stderr)
+
+    def test_cli_uses_utf8_when_redirected_with_legacy_windows_encoding(self):
+        env = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0"}
+        with tempfile.TemporaryDirectory() as folder:
+            run = subprocess.run(
+                [sys.executable, "-m", "vehicle_carbon_crossover", str(ROOT / "examples" / "lightweight.json"), "--out", folder],
+                capture_output=True, env=env,
+            )
+            self.assertEqual(run.returncode, 0, run.stderr.decode("utf-8"))
+            self.assertEqual(json.loads(run.stdout.decode("utf-8"))["status"], "期内已持平")
+            missing = Path(folder) / "不存在.json"
+            error = subprocess.run(
+                [sys.executable, "-m", "vehicle_carbon_crossover", str(missing)],
+                capture_output=True, env=env,
+            )
+            self.assertEqual(error.returncode, 2)
+            self.assertIn("不存在.json", error.stderr.decode("utf-8"))
 
 
 if __name__ == "__main__":

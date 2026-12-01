@@ -41,6 +41,13 @@ def parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Windows redirected streams may inherit cp1252 or another legacy encoding.
+    # Keep machine-readable reports and contextual errors consistently UTF-8.
+    # Test/caller streams such as StringIO have no reconfigure method.
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if callable(reconfigure):
+            reconfigure(encoding="utf-8")
     p = parser()
     args = p.parse_args(argv)
     try:

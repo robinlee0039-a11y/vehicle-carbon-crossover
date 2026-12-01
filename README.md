@@ -102,6 +102,6 @@ python -m vehicle_carbon_crossover examples/lightweight.json --out results --fle
 
 ## 数据和测试范围
 
-本仓库提供 4 组合成轿车对照，覆盖 ICE、BEV、HEV、PHEV，不收录真实车型数据。20 项测试包含验收数值、较少节油、短观察期、初始更优、全程相等、持平区间、三次相交、期末相等、缺因子和单位错误、阶段专用能源与覆盖、PHEV 双能源、BEV 对比混动、车队 kg→t 换算、币值年传递以及 CLI。GitHub Actions 在 Linux / Windows 的 Python 3.11、3.12、3.13 上运行测试和示例。
+本仓库提供 4 组合成轿车对照，覆盖 ICE、BEV、HEV、PHEV，不收录真实车型数据。21 项测试包含验收数值、较少节油、短观察期、初始更优、全程相等、持平区间、三次相交、期末相等、缺因子和单位错误、阶段专用能源与覆盖、PHEV 双能源、BEV 对比混动、车队 kg→t 换算、币值年传递、CLI 以及 Windows 旧编码重定向。CLI 的标准输出和错误输出统一使用 UTF-8，便于重定向到文件及与其他工具连接。GitHub Actions 在 Linux / Windows 的 Python 3.11、3.12、3.13 上运行测试和示例。
 
 欢迎通过 Issue 或 Pull Request 提供可复现输入、期望结果和来源。代码许可证见 [LICENSE](LICENSE)。
