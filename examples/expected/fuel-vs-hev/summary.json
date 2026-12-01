@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "scenario_id": "fuel-vs-hev-demo",
+  "units": {
+    "distance": "km",
+    "emissions": "kg CO2e/vehicle",
+    "net_abatement": "kg CO2e/vehicle"
+  },
+  "horizon_km": 100000,
+  "equality_points_km": [
+    26666.666666666668
+  ],
+  "equality_intervals_km": [],
+  "sustained_breakeven_km": 26666.666666666668,
+  "sustained_breakeven_scope": "Through the supplied observation horizon only; equality included",
+  "status": "期内已持平",
+  "baseline_total_kg": 22250.0,
+  "improved_total_kg": 19500.0,
+  "net_abatement_kg": 2750.0,
+  "vehicle_count": 10,
+  "evaluation_years": 5,
+  "currency": "CNY",
+  "segments": [
+    {
+      "stage_index": 0,
+      "stage_name": "Initial energy mix",
+      "start_km": 0.0,
+      "end_km": 50000.0,
+      "distance_km": 50000,
+      "baseline_kg_per_km": 0.1625,
+      "improved_kg_per_km": 0.125,
+      "baseline_use_kg": 8125.0,
+      "improved_use_kg": 6250.0,
+      "baseline_total_kg": 14125.0,
+      "improved_total_kg": 13250.0,
+      "net_abatement_kg": 875.0
+    },
+    {
+      "stage_index": 1,
+      "stage_name": "Lower grid intensity assumption",
+      "start_km": 50000.0,
+      "end_km": 100000.0,
+      "distance_km": 50000,
+      "baseline_kg_per_km": 0.1625,
+      "improved_kg_per_km": 0.125,
+      "baseline_use_kg": 8125.0,
+      "improved_use_kg": 6250.0,
+      "baseline_total_kg": 22250.0,
+      "improved_total_kg": 19500.0,
+      "net_abatement_kg": 2750.0
+    }
+  ],
+  "points": [
+    {
+      "distance_km": 0.0,
+      "baseline_kg": 6000.0,
+      "improved_kg": 7000.0,
+      "net_abatement_kg": -1000.0
+    },
+    {
+      "distance_km": 50000.0,
+      "baseline_kg": 14125.0,
+      "improved_kg": 13250.0,
+      "net_abatement_kg": 875.0
+    },
+    {
+      "distance_km": 100000.0,
+      "baseline_kg": 22250.0,
+      "improved_kg": 19500.0,
+      "net_abatement_kg": 2750.0
+    }
+  ],
+  "input": {
+    "schema_version": 1,
+    "scenario_id": "fuel-vs-hev-demo",
+    "currency": "CNY",
+    "vehicle_count": 10,
+    "evaluation_years": 5,
+    "data_status": "synthetic_example",
+    "boundary_note": "Manufacturing plus selected use-phase energy emissions; no maintenance or end-of-life credit.",
+    "baseline": {
+      "powertrain": "ICE",
+      "name": "Synthetic gasoline sedan",
+      "manufacturing_kg": 6000,
+      "energy_per_100km": {
+        "gasoline": 6.5
+      },
+      "energy_units": {
+        "gasoline": "L"
+      }
+    },
+    "improved": {
+      "name": "Synthetic HEV sedan",
+      "powertrain": "HEV",
+      "manufacturing_kg": 7000,
+      "energy_per_100km": {
+        "gasoline": 5
+      },
+      "energy_units": {
+        "gasoline": "L"
+      },
+      "data_status": "synthetic_example"
+    },
+    "stages": [
+      {
+        "name": "Initial energy mix",
+        "distance_km": 50000,
+        "factors": {
+          "gasoline": {
+            "value": 2.5,
+            "unit": "kg CO2e/L",
+            "source": "Synthetic comparison assumption, not an official factor",
+            "year": 2025,
+            "region": "CN demonstration",
+            "boundary": "use-phase"
+          },
+          "electricity": {
+            "value": 0.55,
+            "unit": "kg CO2e/kWh",
+            "source": "Synthetic comparison assumption, not an official factor",
+            "year": 2025,
+            "region": "CN demonstration",
+            "boundary": "use-phase"
+          }
+        }
+      },
+      {
+        "name": "Lower grid intensity assumption",
+        "distance_km": 50000,
+        "factors": {
+          "gasoline": {
+            "value": 2.5,
+            "unit": "kg CO2e/L",
+            "source": "Synthetic comparison assumption, not an official factor",
+            "year": 2025,
+            "region": "CN demonstration",
+            "boundary": "use-phase"
+          },
+          "electricity": {
+            "value": 0.4,
+            "unit": "kg CO2e/kWh",
+            "source": "Synthetic comparison assumption, not an official factor",
+            "year": 2025,
+            "region": "CN demonstration",
+            "boundary": "use-phase"
+          }
+        }
+      }
+    ],
+    "currency_year": 2025,
+    "provenance": {
+      "manufacturing": "synthetic_example",
+      "energy_consumption": "synthetic_example",
+      "energy_factors": "synthetic_example",
+      "note": "Same 100,000 km task. PHEV both energy inputs represent one weighted operating profile; no fuel/electric double counting."
+    }
+  }
+}

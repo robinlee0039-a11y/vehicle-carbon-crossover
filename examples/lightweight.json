@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scenario_id": "cn-sedan-lightweight-demo",
+  "currency": "CNY",
+  "vehicle_count": 10,
+  "evaluation_years": 4,
+  "data_status": "synthetic_example",
+  "boundary_note": "Manufacturing plus selected use-phase energy emissions; no maintenance or end-of-life credit.",
+  "baseline": {
+    "powertrain": "ICE",
+    "name": "Synthetic baseline sedan",
+    "manufacturing_kg": 6000,
+    "energy_per_100km": {"gasoline": 6.5},
+    "energy_units": {"gasoline": "L"}
+  },
+  "improved": {
+    "powertrain": "ICE",
+    "name": "Synthetic lightweight sedan",
+    "manufacturing_kg": 6600,
+    "energy_per_100km": {"gasoline": 5.5},
+    "energy_units": {"gasoline": "L"}
+  },
+  "stages": [
+    {
+      "name": "Constant factor demonstration",
+      "distance_km": 60000,
+      "factors": {
+        "gasoline": {
+          "value": 2.5,
+          "unit": "kg CO2e/L",
+          "source": "Synthetic acceptance assumption; not an official emission factor",
+          "year": 2025,
+          "region": "CN demonstration",
+          "boundary": "use-phase"
+        }
+      }
+    }
+  ]
+}

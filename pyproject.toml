@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vehicle-carbon-crossover"
+version = "1.0.0"
+description = "Auditable piecewise vehicle carbon crossover analysis"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Vehicle Carbon Crossover contributors"}]
+dependencies = []
+keywords = ["vehicle", "carbon", "emissions", "breakeven"]
+
+[project.scripts]
+vehicle-carbon-crossover = "vehicle_carbon_crossover.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["vehicle_carbon_crossover*"]

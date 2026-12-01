@@ -1,0 +1,2 @@
+﻿stage_index,stage_name,start_km,end_km,distance_km,baseline_kg_per_km,improved_kg_per_km,baseline_use_kg,improved_use_kg,baseline_total_kg,improved_total_kg,net_abatement_kg
+0,Constant factor demonstration,0.0,60000.0,60000,0.1625,0.1375,9750.0,8250.0,15750.0,14850.0,900.0

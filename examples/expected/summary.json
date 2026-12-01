@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "scenario_id": "cn-sedan-lightweight-demo",
+  "units": {
+    "distance": "km",
+    "emissions": "kg CO2e/vehicle",
+    "net_abatement": "kg CO2e/vehicle"
+  },
+  "horizon_km": 60000,
+  "equality_points_km": [
+    24000.0
+  ],
+  "equality_intervals_km": [],
+  "sustained_breakeven_km": 24000.0,
+  "sustained_breakeven_scope": "Through the supplied observation horizon only; equality included",
+  "status": "期内已持平",
+  "baseline_total_kg": 15750.0,
+  "improved_total_kg": 14850.0,
+  "net_abatement_kg": 900.0,
+  "vehicle_count": 10,
+  "evaluation_years": 4,
+  "currency": "CNY",
+  "segments": [
+    {
+      "stage_index": 0,
+      "stage_name": "Constant factor demonstration",
+      "start_km": 0.0,
+      "end_km": 60000.0,
+      "distance_km": 60000,
+      "baseline_kg_per_km": 0.1625,
+      "improved_kg_per_km": 0.1375,
+      "baseline_use_kg": 9750.0,
+      "improved_use_kg": 8250.0,
+      "baseline_total_kg": 15750.0,
+      "improved_total_kg": 14850.0,
+      "net_abatement_kg": 900.0
+    }
+  ],
+  "points": [
+    {
+      "distance_km": 0.0,
+      "baseline_kg": 6000.0,
+      "improved_kg": 6600.0,
+      "net_abatement_kg": -600.0
+    },
+    {
+      "distance_km": 60000.0,
+      "baseline_kg": 15750.0,
+      "improved_kg": 14850.0,
+      "net_abatement_kg": 900.0
+    }
+  ],
+  "input": {
+    "schema_version": 1,
+    "scenario_id": "cn-sedan-lightweight-demo",
+    "currency": "CNY",
+    "vehicle_count": 10,
+    "evaluation_years": 4,
+    "data_status": "synthetic_example",
+    "boundary_note": "Manufacturing plus selected use-phase energy emissions; no maintenance or end-of-life credit.",
+    "baseline": {
+      "powertrain": "ICE",
+      "name": "Synthetic baseline sedan",
+      "manufacturing_kg": 6000,
+      "energy_per_100km": {
+        "gasoline": 6.5
+      },
+      "energy_units": {
+        "gasoline": "L"
+      }
+    },
+    "improved": {
+      "powertrain": "ICE",
+      "name": "Synthetic lightweight sedan",
+      "manufacturing_kg": 6600,
+      "energy_per_100km": {
+        "gasoline": 5.5
+      },
+      "energy_units": {
+        "gasoline": "L"
+      }
+    },
+    "stages": [
+      {
+        "name": "Constant factor demonstration",
+        "distance_km": 60000,
+        "factors": {
+          "gasoline": {
+            "value": 2.5,
+            "unit": "kg CO2e/L",
+            "source": "Synthetic acceptance assumption; not an official emission factor",
+            "year": 2025,
+            "region": "CN demonstration",
+            "boundary": "use-phase"
+          }
+        }
+      }
+    ]
+  }
+}
