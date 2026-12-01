@@ -1,8 +1,12 @@
 # Vehicle Carbon Crossover · 汽车减碳持平计算器
 
+[简体中文](README.md) · [English / US guide](README.en.md)
+
 比较基准车与改进车在相同行驶里程下的制造排放和使用排放。支持分阶段因子、混合能源、多个交点和持平区间，给出观察期内持续不再高于基准车的起始里程。
 
 **Python 3.11+，运行时零第三方依赖，示例完全离线。MIT 许可证。**
+
+0.2.0 新增英文帮助和报告、美制输入及英里展示。规范交换字段仍为公里、千克及公吨，便于跨项目复算。
 
 燃油车 **ICE**、纯电车 **BEV** 和混动车均可分析；混动覆盖不外接充电的 **HEV** 及同时使用汽油、电力的 **PHEV**。动力标签不代替能耗输入，实际排放按每种能源分别计算后相加。
 
@@ -57,6 +61,21 @@ python -m vehicle_carbon_crossover examples/fuel-vs-hybrid.json --out results/ph
 
 PHEV 的两项能耗共同描述一个加权运行场景，必须同时提供，不能将两套全里程能耗重复计入。可编辑制造排放、能源因子和运行工况进行敏感性分析。纯电相对混动也可直接比较，只需将相应车辆对象放入 `baseline` 和 `improved`。
 
+## 英文和美国使用场景
+
+```sh
+python -m vehicle_carbon_crossover examples/us/ice-vs-bev.json --lang en --units us --out results/us-bev
+python -m vehicle_carbon_crossover examples/us/ice-vs-hev.json --lang en --units us --out results/us-hev
+python -m vehicle_carbon_crossover examples/us/ice-vs-phev.json --lang en --units us --out results/us-phev
+python -m vehicle_carbon_crossover --lang en --help
+```
+
+三个美国示例使用 2024 年美元、10 辆车、5 年及 100,000 英里，覆盖燃油、纯电、非插混和插混。车辆能耗、制造排放和共同全能源链因子均为**合成假设**，不代表官方 CO₂e 因子或实车评级；未将 EPA 尾气 CO₂ 因子重标为 CO₂e。
+
+原生美制输入设 `input_units="us"`，能耗用 `energy_per_100mi`，阶段里程用 `distance_mi`，汽油单位明确为 `USgal`，对应因子为 `kg CO2e/USgal`。1 英里=1.609344 公里，1 美制液体加仑=3.785411784 升。制造排放仍为 kg CO₂e/辆。MPG 请先换成 `100/mpg` USgal/100mi，MPGe 不作为实物燃油量输入。
+
+`--units us` 控制图轴与新增 `display` 摘要，`--lang en` 控制帮助和报告语言；现有 `*_km`、分段 CSV 及车队 `abatement_t` 单位不变。后者恒为公吨，不能误读为美制短吨。`--horizon-mi` 可按英里截短，不能与 `--horizon-km` 同用。原生美制输入的 `--improved-energy`、`--factor` 也沿用原始美制单位。完整规则和美国示例解释见 [English / US guide](README.en.md) 及 [字段说明](docs/fields.en.md)。
+
 ## 修改假设
 
 ```sh
@@ -102,6 +121,6 @@ python -m vehicle_carbon_crossover examples/lightweight.json --out results --fle
 
 ## 数据和测试范围
 
-本仓库提供 4 组合成轿车对照，覆盖 ICE、BEV、HEV、PHEV，不收录真实车型数据。21 项测试包含验收数值、较少节油、短观察期、初始更优、全程相等、持平区间、三次相交、期末相等、缺因子和单位错误、阶段专用能源与覆盖、PHEV 双能源、BEV 对比混动、车队 kg→t 换算、币值年传递、CLI 以及 Windows 旧编码重定向。CLI 的标准输出和错误输出统一使用 UTF-8，便于重定向到文件及与其他工具连接。GitHub Actions 在 Linux / Windows 的 Python 3.11、3.12、3.13 上运行测试和示例。
+本仓库提供 4 组公制及 3 组美国合成轿车对照，覆盖 ICE、BEV、HEV、PHEV，不收录真实车型数据。31 项测试包含原有数值与边界验收，以及美制精确换算和往返、手算美国案例、英里交点、英文帮助和报告、美制参数覆盖。CLI 的标准输出和错误输出统一使用 UTF-8，便于重定向到文件及与其他工具连接；保留 Windows 旧编码子进程回归。GitHub Actions 在 Linux / Windows 的 Python 3.11、3.12、3.13 上运行测试和示例。
 
 欢迎通过 Issue 或 Pull Request 提供可复现输入、期望结果和来源。代码许可证见 [LICENSE](LICENSE)。

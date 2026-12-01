@@ -5,10 +5,12 @@ from __future__ import annotations
 import csv
 import json
 import math
+from decimal import Decimal, ROUND_HALF_EVEN, localcontext
 from html import escape
 from pathlib import Path
 
 from .model import ScenarioError, number
+from .us_units import KM_PER_MILE
 
 
 def write_report(result: dict, directory: str | Path) -> None:
@@ -54,7 +56,17 @@ def write_fleet_csv(measure: dict, destination: str | Path) -> None:
     with destination.open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(measure))
         writer.writeheader()
-        writer.writerow(measure)
+        row = dict(measure)
+        # The optimizer accepts up to eight decimal places. Canonical JSON and
+        # model results keep their higher precision; only exchange CSV rounds.
+        for key in ("upfront_cost", "net_cost", "abatement_t"):
+            value = Decimal(str(row[key]))
+            with localcontext() as context:
+                context.prec = max(28, len(value.as_tuple().digits) + abs(value.as_tuple().exponent) + 10)
+                rounded = value.quantize(Decimal("0.00000001"), rounding=ROUND_HALF_EVEN)
+            text = format(rounded, "f")
+            row[key] = "0" if rounded == 0 else text.rstrip("0").rstrip(".")
+        writer.writerow(row)
 
 
 def svg_chart(result: dict) -> str:
@@ -62,6 +74,14 @@ def svg_chart(result: dict) -> str:
     left, right, top, bottom = 95, 55, 125, 95
     plot_w, plot_h = width - left - right, height - top - bottom
     max_km = result["horizon_km"]
+    display_unit = result.get("display", {}).get("distance_unit", "km")
+    distance_scale = KM_PER_MILE if display_unit == "mi" else 1
+    en = result.get("language", "zh") == "en"
+    heading = "When does the investment save carbon?" if en else "车辆改进从何时开始净减碳？"
+    baseline_label, improved_label = ("Baseline", "Improved") if en else ("基准车", "改进车")
+    scenario_label = "Scenario" if en else "场景"
+    emissions_label = "Cumulative kg CO2e / vehicle" if en else "累计排放 kg CO2e / 辆"
+    distance_label = "Distance" if en else "里程"
     max_emission = max(max(p["baseline_kg"], p["improved_kg"]) for p in result["points"]) * 1.12 or 1
     def x(km):
         return left + km / max_km * plot_w
@@ -73,10 +93,10 @@ def svg_chart(result: dict) -> str:
         f'<desc id="desc">{escape(result["scenario_id"])}. Net abatement {result["net_abatement_kg"]:.2f} kg CO2e per vehicle. Equality points and intervals shown within observation horizon.</desc>',
         '<rect width="100%" height="100%" fill="#f7f6f0"/>',
         '<g font-family="Segoe UI,Arial,sans-serif" fill="#152f31">',
-        '<text x="45" y="43" font-size="25" font-weight="700">When does the investment save carbon?</text>',
-        f'<text x="45" y="70" font-size="14">Scenario: {escape(result["scenario_id"])}</text>',
-        f'<text x="45" y="94" font-size="13">Baseline: {escape(result["input"]["baseline"]["name"])}</text>',
-        f'<text x="480" y="94" font-size="13">Improved: {escape(result["input"]["improved"]["name"])}</text>',
+        f'<text x="45" y="43" font-size="25" font-weight="700">{heading}</text>',
+        f'<text x="45" y="70" font-size="14">{scenario_label}: {escape(result["scenario_id"])}</text>',
+        f'<text x="45" y="94" font-size="13">{baseline_label}: {escape(result["input"]["baseline"]["name"])}</text>',
+        f'<text x="480" y="94" font-size="13">{improved_label}: {escape(result["input"]["improved"]["name"])}</text>',
     ]
     for tick in range(6):
         value = max_emission * tick / 5
@@ -84,7 +104,7 @@ def svg_chart(result: dict) -> str:
         elements.extend([
             f'<line x1="{left}" y1="{py:.2f}" x2="{width-right}" y2="{py:.2f}" stroke="#d9dfd9"/>',
             f'<text x="{left-12}" y="{py+5:.2f}" text-anchor="end" font-size="12">{value:,.0f}</text>',
-            f'<text x="{x(max_km*tick/5):.2f}" y="{height-bottom+25}" text-anchor="middle" font-size="12">{max_km*tick/5:,.0f}</text>',
+            f'<text x="{x(max_km*tick/5):.2f}" y="{height-bottom+25}" text-anchor="middle" font-size="12">{max_km*tick/5/distance_scale:,.0f}</text>',
         ])
     for interval in result["equality_intervals_km"]:
         elements.append(f'<rect x="{x(interval["start_km"]):.2f}" y="{top}" width="{x(interval["end_km"])-x(interval["start_km"]):.2f}" height="{plot_h}" fill="#e2a442" opacity=".14"/>')
@@ -99,15 +119,15 @@ def svg_chart(result: dict) -> str:
         elements.extend([
             f'<line x1="{x(km):.2f}" y1="{top}" x2="{x(km):.2f}" y2="{height-bottom}" stroke="#bc7332" stroke-dasharray="5 5"/>',
             f'<circle cx="{x(km):.2f}" cy="{y(kg):.2f}" r="5" fill="#bc7332"/>',
-            f'<text x="{x(km)+8:.2f}" y="{top+18}" fill="#8a4a18" font-size="12">{km:,.0f} km</text>',
+            f'<text x="{x(km)+8:.2f}" y="{top+18}" fill="#8a4a18" font-size="12">{km/distance_scale:,.0f} {display_unit}</text>',
         ])
     elements.extend([
         f'<line x1="{left}" y1="{height-bottom}" x2="{width-right}" y2="{height-bottom}" stroke="#152f31"/>',
-        f'<text x="{left}" y="{top-12}" font-size="12">Cumulative kg CO2e / vehicle</text>',
-        f'<text x="{width-right}" y="{height-bottom+46}" text-anchor="end" font-size="12">Distance (km)</text>',
-        f'<text x="45" y="{height-28}" font-size="15" font-weight="600">At {max_km:,.0f} km: {result["net_abatement_kg"]:,.2f} kg CO2e net abatement / vehicle</text>',
-        '<line x1="630" y1="565" x2="660" y2="565" stroke="#6b7783" stroke-width="3"/><text x="669" y="570" font-size="12">Baseline</text>',
-        '<line x1="780" y1="565" x2="810" y2="565" stroke="#087e79" stroke-width="3"/><text x="819" y="570" font-size="12">Improved</text>',
+        f'<text x="{left}" y="{top-12}" font-size="12">{emissions_label}</text>',
+        f'<text x="{width-right}" y="{height-bottom+46}" text-anchor="end" font-size="12">{distance_label} ({display_unit})</text>',
+        f'<text x="45" y="{height-28}" font-size="15" font-weight="600">{("At" if en else "在")} {max_km/distance_scale:,.0f} {display_unit}: {result["net_abatement_kg"]:,.2f} kg CO2e {("net abatement / vehicle" if en else "净减排 / 辆")}</text>',
+        f'<line x1="630" y1="565" x2="660" y2="565" stroke="#6b7783" stroke-width="3"/><text x="669" y="570" font-size="12">{baseline_label}</text>',
+        f'<line x1="780" y1="565" x2="810" y2="565" stroke="#087e79" stroke-width="3"/><text x="819" y="570" font-size="12">{improved_label}</text>',
         '</g></svg>',
     ])
     return "\n".join(elements) + "\n"

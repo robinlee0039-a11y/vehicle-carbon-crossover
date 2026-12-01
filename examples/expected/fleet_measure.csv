@@ -1,2 +1,2 @@
 ﻿id,group,name,upfront_cost,net_cost,abatement_t,scenario_id,vehicle_count,evaluation_years,currency
-cn-sedan-lightweight-demo,vehicle-retrofit,Synthetic lightweight sedan,7000.0,2800.0,9.0,cn-sedan-lightweight-demo,10,4,CNY
+cn-sedan-lightweight-demo,vehicle-retrofit,Synthetic lightweight sedan,7000,2800,9,cn-sedan-lightweight-demo,10,4,CNY

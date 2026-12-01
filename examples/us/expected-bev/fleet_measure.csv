@@ -1,0 +1,2 @@
+﻿id,group,name,upfront_cost,net_cost,abatement_t,scenario_id,vehicle_count,evaluation_years,currency,currency_year
+us-ice-vs-bev-demo,us-sedan-update,Synthetic US BEV sedan,10000,-5000,221.66666667,us-ice-vs-bev-demo,10,5,USD,2024

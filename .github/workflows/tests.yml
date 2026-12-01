@@ -21,3 +21,4 @@ jobs:
       - run: python -m vehicle_carbon_crossover examples/lightweight.json --out results --fleet-csv results/fleet.csv --upfront-cost 7000 --net-cost 2800
         env:
           PYTHONUTF8: '1'
+      - run: python -m vehicle_carbon_crossover examples/us/ice-vs-bev.json --lang en --units us --out results-us --fleet-csv results-us/fleet.csv --upfront-cost 10000 --net-cost -5000

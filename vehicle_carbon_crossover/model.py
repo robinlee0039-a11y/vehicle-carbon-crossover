@@ -48,6 +48,8 @@ def _factor(stage: dict, side: str, energy: str, path: str) -> dict:
 def validate(data: dict) -> dict:
     """Validate and copy input. Unknown metadata is retained for traceability."""
     _mapping(data, "scenario")
+    from .us_units import normalize_us_scenario
+    data = normalize_us_scenario(data)
     if type(data.get("schema_version")) is not int or data["schema_version"] != 1:
         raise ScenarioError("schema_version: expected integer 1")
     _text(data.get("scenario_id"), "scenario_id")
@@ -137,12 +139,16 @@ def _rate(data: dict, stage: dict, side: str, path: str) -> float:
     )
 
 
-def analyze(data: dict, *, horizon_km: float | None = None) -> dict:
+def analyze(data: dict, *, horizon_km: float | None = None, lang: str = "zh", units: str = "metric") -> dict:
     """Compare same-distance total emissions over a finite observation horizon.
 
     Sustained break-even includes equality and means the improved vehicle is never
     worse again *within the supplied horizon*. No post-horizon extrapolation.
     """
+    if lang not in ("zh", "en"):
+        raise ScenarioError("lang: expected en or zh")
+    if units not in ("metric", "us"):
+        raise ScenarioError("units: expected metric or us")
     data = validate(data)
     full_horizon = sum(s["distance_km"] for s in data["stages"])
     horizon = full_horizon if horizon_km is None else number(horizon_km, "horizon_km")
@@ -206,6 +212,9 @@ def analyze(data: dict, *, horizon_km: float | None = None) -> dict:
         if not isolated or not _zero(point - isolated[-1]):
             isolated.append(point)
     sustained = None if baseline - improved < -1e-8 else latest_negative_end if any_negative else 0.0
+    from .us_units import KM_PER_MILE
+    scale = KM_PER_MILE if units == "us" else 1
+    status = ("Break-even reached within horizon" if isolated or intervals else "No equality within horizon") if lang == "en" else ("期内已持平" if isolated or intervals else "期内未持平")
     return {
         "schema_version": 1,
         "scenario_id": data["scenario_id"],
@@ -215,7 +224,15 @@ def analyze(data: dict, *, horizon_km: float | None = None) -> dict:
         "equality_intervals_km": intervals,
         "sustained_breakeven_km": sustained,
         "sustained_breakeven_scope": "Through the supplied observation horizon only; equality included",
-        "status": "期内已持平" if isolated or intervals else "期内未持平",
+        "status": status,
+        "language": lang,
+        "display": {
+            "distance_unit": "mi" if units == "us" else "km",
+            "horizon_distance": horizon / scale,
+            "equality_points": [point / scale for point in isolated],
+            "equality_intervals": [{"start": p["start_km"] / scale, "end": p["end_km"] / scale} for p in intervals],
+            "sustained_breakeven_distance": None if sustained is None else sustained / scale,
+        },
         "baseline_total_kg": baseline,
         "improved_total_kg": improved,
         "net_abatement_kg": baseline - improved,

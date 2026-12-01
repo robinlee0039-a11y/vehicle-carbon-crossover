@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "input_units": "us",
+  "scenario_id": "us-ice-vs-bev-demo",
+  "currency": "USD",
+  "currency_year": 2024,
+  "vehicle_count": 10,
+  "evaluation_years": 5,
+  "data_status": "synthetic_example",
+  "boundary_note": "Manufacturing plus synthetic well-to-wheel energy emissions. No official real-vehicle ranking. Costs use undiscounted 2024 USD.",
+  "baseline": {
+    "name": "Synthetic US gasoline sedan (30 mpg equivalent)",
+    "powertrain": "ICE",
+    "manufacturing_kg": 6000,
+    "energy_per_100mi": {
+      "gasoline": 3.3333333333333335
+    },
+    "energy_units": {
+      "gasoline": "USgal"
+    },
+    "data_status": "synthetic_example"
+  },
+  "stages": [
+    {
+      "name": "First 50,000 miles",
+      "distance_mi": 50000,
+      "factors": {
+        "gasoline": {
+          "value": 11,
+          "unit": "kg CO2e/USgal",
+          "source": "Synthetic US well-to-wheel assumption for software demonstration; not an EPA CO2 factor or an observed CO2e factor",
+          "year": 2024,
+          "region": "US demonstration",
+          "boundary": "well-to-wheel (synthetic)"
+        },
+        "electricity": {
+          "value": 0.4,
+          "unit": "kg CO2e/kWh",
+          "source": "Synthetic US well-to-wheel assumption for software demonstration; not an EPA CO2 factor or an observed CO2e factor",
+          "year": 2024,
+          "region": "US demonstration",
+          "boundary": "well-to-wheel (synthetic)"
+        }
+      }
+    },
+    {
+      "name": "Next 50,000 miles",
+      "distance_mi": 50000,
+      "factors": {
+        "gasoline": {
+          "value": 11,
+          "unit": "kg CO2e/USgal",
+          "source": "Synthetic US well-to-wheel assumption for software demonstration; not an EPA CO2 factor or an observed CO2e factor",
+          "year": 2024,
+          "region": "US demonstration",
+          "boundary": "well-to-wheel (synthetic)"
+        },
+        "electricity": {
+          "value": 0.3,
+          "unit": "kg CO2e/kWh",
+          "source": "Synthetic US well-to-wheel assumption for software demonstration; not an EPA CO2 factor or an observed CO2e factor",
+          "year": 2024,
+          "region": "US demonstration",
+          "boundary": "well-to-wheel (synthetic)"
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "manufacturing": "synthetic assumptions for ICE, BEV, HEV and PHEV, kg CO2e/vehicle",
+    "consumption": "synthetic USgal/100mi and kWh/100mi; PHEV is one weighted duty cycle",
+    "factor_scope": "both liquid fuel and electricity factors use a common synthetic well-to-wheel boundary; not tailpipe CO2 relabelled as CO2e"
+  },
+  "improved": {
+    "name": "Synthetic US BEV sedan",
+    "powertrain": "BEV",
+    "manufacturing_kg": 10000,
+    "energy_per_100mi": {
+      "electricity": 30
+    },
+    "energy_units": {
+      "electricity": "kWh"
+    },
+    "data_status": "synthetic_example"
+  }
+}

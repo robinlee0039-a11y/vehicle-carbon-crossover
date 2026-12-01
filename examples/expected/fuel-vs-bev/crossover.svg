@@ -3,10 +3,10 @@
 <desc id="desc">fuel-vs-bev-demo. Net abatement 6125.00 kg CO2e per vehicle. Equality points and intervals shown within observation horizon.</desc>
 <rect width="100%" height="100%" fill="#f7f6f0"/>
 <g font-family="Segoe UI,Arial,sans-serif" fill="#152f31">
-<text x="45" y="43" font-size="25" font-weight="700">When does the investment save carbon?</text>
-<text x="45" y="70" font-size="14">Scenario: fuel-vs-bev-demo</text>
-<text x="45" y="94" font-size="13">Baseline: Synthetic gasoline sedan</text>
-<text x="480" y="94" font-size="13">Improved: Synthetic BEV sedan</text>
+<text x="45" y="43" font-size="25" font-weight="700">车辆改进从何时开始净减碳？</text>
+<text x="45" y="70" font-size="14">场景: fuel-vs-bev-demo</text>
+<text x="45" y="94" font-size="13">基准车: Synthetic gasoline sedan</text>
+<text x="480" y="94" font-size="13">改进车: Synthetic BEV sedan</text>
 <line x1="95" y1="505.00" x2="945" y2="505.00" stroke="#d9dfd9"/>
 <text x="83" y="510.00" text-anchor="end" font-size="12">0</text>
 <text x="95.00" y="530" text-anchor="middle" font-size="12">0</text>
@@ -31,9 +31,9 @@
 <circle cx="413.75" cy="320.58" r="5" fill="#bc7332"/>
 <text x="421.75" y="143" fill="#8a4a18" font-size="12">37,500 km</text>
 <line x1="95" y1="505" x2="945" y2="505" stroke="#152f31"/>
-<text x="95" y="113" font-size="12">Cumulative kg CO2e / vehicle</text>
-<text x="945" y="551" text-anchor="end" font-size="12">Distance (km)</text>
-<text x="45" y="572" font-size="15" font-weight="600">At 100,000 km: 6,125.00 kg CO2e net abatement / vehicle</text>
-<line x1="630" y1="565" x2="660" y2="565" stroke="#6b7783" stroke-width="3"/><text x="669" y="570" font-size="12">Baseline</text>
-<line x1="780" y1="565" x2="810" y2="565" stroke="#087e79" stroke-width="3"/><text x="819" y="570" font-size="12">Improved</text>
+<text x="95" y="113" font-size="12">累计排放 kg CO2e / 辆</text>
+<text x="945" y="551" text-anchor="end" font-size="12">里程 (km)</text>
+<text x="45" y="572" font-size="15" font-weight="600">在 100,000 km: 6,125.00 kg CO2e 净减排 / 辆</text>
+<line x1="630" y1="565" x2="660" y2="565" stroke="#6b7783" stroke-width="3"/><text x="669" y="570" font-size="12">基准车</text>
+<line x1="780" y1="565" x2="810" y2="565" stroke="#087e79" stroke-width="3"/><text x="819" y="570" font-size="12">改进车</text>
 </g></svg>

@@ -1,5 +1,9 @@
 # 输入、输出与交换字段
 
+[简体中文](fields.md) · [English / US reference](fields.en.md)
+
+0.2.0 新增 `input_units="us"` 适配：车辆使用 `energy_per_100mi`、阶段使用 `distance_mi`，液体燃料单位须明确 `USgal`，对应因子单位 `kg CO2e/USgal`；亦支持 kWh、kg、MJ。阶段能耗覆盖相应使用 `baseline_energy_per_100mi` / `improved_energy_per_100mi`。不允许同一美制对象混填公制字段。精确换算为 1 mi=1.609344 km、1 USgal=3.785411784 L，规范化后保留原始输入 `input.original_input` 和转换常数 `input.unit_conversion`。所有已有规范输出字段仍为公制；`--lang en|zh` 选择语言，`--units us|metric` 选择带单位的新增 `display` 摘要及图轴。详见 [美制字段说明](fields.en.md)。
+
 所有 JSON 文件为 UTF-8；允许 UTF-8 BOM。CSV 输出为 UTF-8 BOM。JSON 数值必须有限，不接受 NaN、Infinity、布尔值或负能耗。未知元数据字段会保留在 `summary.json` 的 `input` 中。
 
 ## 场景根对象
@@ -73,6 +77,8 @@
 | `currency_year` | 可选币值年，输入提供时输出；合并措施须统一币值年 |
 
 CSV 不复制庞大的因子清单，保留同目录汇总 JSON 作为假设关联。优化器应按币种和评价期检验可比性；本工具不会把未来节省抵扣前期预算。
+
+为兼容优化器，车队 CSV 的 `abatement_t`、`upfront_cost`、`net_cost` 使用 Decimal 十进制半偶舍入，最多保留 8 位小数；减排量导出分辨率为 1e-8 公吨（最大舍入差 5e-9 公吨），成本为 1e-8 输入币种单位。计算 API 和汇总 JSON 保留更高精度；整数导出为整数。
 
 ## 错误行为
 

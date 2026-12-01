@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+<title id="title">Vehicle carbon crossover</title>
+<desc id="desc">us-ice-vs-bev-demo. Net abatement 22166.67 kg CO2e per vehicle. Equality points and intervals shown within observation horizon.</desc>
+<rect width="100%" height="100%" fill="#f7f6f0"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#152f31">
+<text x="45" y="43" font-size="25" font-weight="700">When does the investment save carbon?</text>
+<text x="45" y="70" font-size="14">Scenario: us-ice-vs-bev-demo</text>
+<text x="45" y="94" font-size="13">Baseline: Synthetic US gasoline sedan (30 mpg equivalent)</text>
+<text x="480" y="94" font-size="13">Improved: Synthetic US BEV sedan</text>
+<line x1="95" y1="505.00" x2="945" y2="505.00" stroke="#d9dfd9"/>
+<text x="83" y="510.00" text-anchor="end" font-size="12">0</text>
+<text x="95.00" y="530" text-anchor="middle" font-size="12">0</text>
+<line x1="95" y1="429.00" x2="945" y2="429.00" stroke="#d9dfd9"/>
+<text x="83" y="434.00" text-anchor="end" font-size="12">9,557</text>
+<text x="265.00" y="530" text-anchor="middle" font-size="12">20,000</text>
+<line x1="95" y1="353.00" x2="945" y2="353.00" stroke="#d9dfd9"/>
+<text x="83" y="358.00" text-anchor="end" font-size="12">19,115</text>
+<text x="435.00" y="530" text-anchor="middle" font-size="12">40,000</text>
+<line x1="95" y1="277.00" x2="945" y2="277.00" stroke="#d9dfd9"/>
+<text x="83" y="282.00" text-anchor="end" font-size="12">28,672</text>
+<text x="605.00" y="530" text-anchor="middle" font-size="12">60,000</text>
+<line x1="95" y1="201.00" x2="945" y2="201.00" stroke="#d9dfd9"/>
+<text x="83" y="206.00" text-anchor="end" font-size="12">38,229</text>
+<text x="775.00" y="530" text-anchor="middle" font-size="12">80,000</text>
+<line x1="95" y1="125.00" x2="945" y2="125.00" stroke="#d9dfd9"/>
+<text x="83" y="130.00" text-anchor="end" font-size="12">47,787</text>
+<text x="945.00" y="530" text-anchor="middle" font-size="12">100,000</text>
+<polyline points="95.00,457.29 520.00,311.50 945.00,165.71" stroke="#6b7783" stroke-width="3" fill="none"/>
+<polyline points="95.00,425.48 520.00,377.77 945.00,341.98" stroke="#087e79" stroke-width="3" fill="none"/>
+<line x1="232.84" y1="125" x2="232.84" y2="505" stroke="#bc7332" stroke-dasharray="5 5"/>
+<circle cx="232.84" cy="410.01" r="5" fill="#bc7332"/>
+<text x="240.84" y="143" fill="#8a4a18" font-size="12">16,216 mi</text>
+<line x1="95" y1="505" x2="945" y2="505" stroke="#152f31"/>
+<text x="95" y="113" font-size="12">Cumulative kg CO2e / vehicle</text>
+<text x="945" y="551" text-anchor="end" font-size="12">Distance (mi)</text>
+<text x="45" y="572" font-size="15" font-weight="600">At 100,000 mi: 22,166.67 kg CO2e net abatement / vehicle</text>
+<line x1="630" y1="565" x2="660" y2="565" stroke="#6b7783" stroke-width="3"/><text x="669" y="570" font-size="12">Baseline</text>
+<line x1="780" y1="565" x2="810" y2="565" stroke="#087e79" stroke-width="3"/><text x="819" y="570" font-size="12">Improved</text>
+</g></svg>
